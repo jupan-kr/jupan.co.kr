@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>플래시 암산 연습 | 숫자가 지나가면 합계 맞히기</title>
+<meta name="description" content="무료 플래시 암산 연습. 자릿수, 숫자 개수, 속도를 골라 화면에 지나가는 숫자의 합을 맞혀 보세요.">
+<link rel="canonical" href="https://jupan.co.kr/flash.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="온라인 주판">
+<meta property="og:title" content="플래시 암산 연습 | 숫자가 지나가면 합계 맞히기">
+<meta property="og:description" content="무료 플래시 암산 연습. 자릿수, 숫자 개수, 속도를 골라 화면에 지나가는 숫자의 합을 맞혀 보세요.">
+<meta property="og:url" content="https://jupan.co.kr/flash.html">
+<meta property="og:image" content="https://jupan.co.kr/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600&family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: single reading column, 주판 bead colour as the only accent, number tables in mono */
+:root{
+  --bg:#f4f3ef; --fg:#1f2220; --muted:#5f655f; --line:#dcdad3; --accent:#c75a1a; --card:#fbfaf7; --code:#ecebe5;
+  --f-display:"Gowun Batang",serif; --f-body:"Gowun Dodum",system-ui,sans-serif; --f-num:"Azeret Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#1a1b1a;--fg:#e8e8e3;--muted:#a1a69f;--line:#333633;--accent:#ee8a4c;--card:#222422;--code:#2a2c2a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:720px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px;border-bottom:1px solid var(--line);margin-bottom:28px;gap:12px;flex-wrap:wrap}
+nav a{color:var(--fg);text-decoration:none}
+.home{font-family:var(--f-display);font-size:1.1rem}
+.cta{background:var(--accent);color:#fff!important;padding:8px 16px;border-radius:8px;font-size:.95rem}
+h1{font-family:var(--f-display);font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.3;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 32px}
+h2{font-family:var(--f-display);font-size:1.35rem;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font-size:1.05rem;margin:24px 0 6px}
+p{margin:0 0 14px}
+ul,ol{padding-left:1.3em;margin:0 0 14px}
+li{margin-bottom:4px}
+b{color:var(--accent);font-weight:600}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px}
+.toc ol{margin:0}
+.toc a{color:var(--fg)}
+.tbl{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap}
+th{font-size:.85rem;color:var(--muted);font-weight:normal}
+td.n{font-family:var(--f-num);font-weight:600}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0 18px}
+.ex .q{font-family:var(--f-num);font-weight:600;font-size:1.1rem;margin-bottom:6px}
+.ex ol{margin:0}
+.note{font-size:.95rem;color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:8px 0 20px}
+.mail code{font-family:var(--f-num);font-size:1.05rem;user-select:all}
+.mail button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+
+nav .navlinks{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav .navlinks a.learn{color:var(--fg);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0 24px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card strong{display:block;font-size:1.02rem;margin-bottom:4px;color:var(--fg)}
+.card span{font-size:.92rem;color:var(--muted);line-height:1.55;display:block}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-bottom:6px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.2em;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.15em;width:1.55em;height:1.55em;border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center;font-family:var(--f-num)}
+.mono{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.board{font-family:var(--f-num);background:var(--code);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:pre;line-height:1.5;font-size:.95rem}
+
+.controls{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:6px 0 14px}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:.88rem;color:var(--muted)}
+.controls select{font:inherit;font-size:.95rem;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.controls .chk{flex-direction:row;align-items:center;gap:8px;color:var(--fg)}
+.btn{font:inherit;font-size:1rem;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.screen{background:#16181a;color:#f3f1ea;border-radius:12px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;margin-bottom:14px;text-align:center}
+.big{font-family:var(--f-num);font-weight:600;font-variant-numeric:tabular-nums;font-size:clamp(3.4rem,16vw,7rem);line-height:1}
+.dim{color:#9aa096;font-size:.95rem}
+.answer{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.answer input{font-family:var(--f-num);font-size:1.4rem;width:8em;padding:8px 10px;border-radius:8px;border:1px solid #3a3d41;background:#24272a;color:#f3f1ea;text-align:right}
+.result.ok{color:#7fd39a}.result.bad{color:#f19a85}
+.result{font-size:1.25rem;font-weight:600}
+.recap{font-family:var(--f-num);color:#c9c6bd;font-size:.95rem;max-width:100%;overflow-wrap:anywhere}
+.score{font-family:var(--f-num);color:var(--muted);font-size:.9rem;margin:-4px 0 12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+[hidden]{display:none!important}
+.card span.tag{display:inline-block}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8453616479908779" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="home" href="/">온라인 주판</a>
+  <div class="navlinks"><a class="learn" href="/learn.html">주산 배우기</a><a class="cta" href="/">주판 계산기 열기</a></div>
+</nav>
+<main>
+<h1>플래시 암산 연습</h1>
+<p class="lead">숫자가 하나씩 빠르게 지나가요. 모두 더한 값을 맞혀 보세요. 자릿수와 숫자 개수, 속도를 골라 내 수준에 맞게 연습할 수 있어요.</p>
+
+<div class="controls">
+  <label for="digits">자릿수
+    <select id="digits"><option value="1" selected>한 자리</option><option value="2">두 자리</option><option value="3">세 자리</option></select></label>
+  <label for="count">숫자 개수 (구수)
+    <select id="count"><option>3</option><option selected>5</option><option>7</option><option>10</option><option>15</option></select></label>
+  <label for="speed">한 숫자당 시간
+    <select id="speed"><option value="2">2초</option><option value="1.5">1.5초</option><option value="1" selected>1초</option><option value="0.7">0.7초</option><option value="0.5">0.5초</option><option value="0.3">0.3초</option></select></label>
+  <label class="chk" for="beep"><input type="checkbox" id="beep" checked> 숫자마다 '삑' 소리</label>
+</div>
+<div class="screen" id="screen" aria-live="polite">
+  <div class="big" id="big">준비</div>
+  <div class="dim" id="hint">설정을 고르고 시작을 누르세요</div>
+  <div class="answer" id="answerRow" hidden>
+    <label class="sr-only" for="ans">합계 입력</label>
+    <input id="ans" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="합계">
+    <button class="btn go" id="check">확인</button>
+  </div>
+  <div class="result" id="result"></div>
+  <div class="recap" id="recap"></div>
+</div>
+<p class="score" id="score">맞힘 0 / 0</p>
+<p><button class="btn go" id="start">시작</button> <button class="btn" id="again" hidden>같은 문제 다시 보기</button></p>
+
+<h2>플래시 암산이란?</h2>
+<p>숫자가 화면에 하나씩 빠르게 나타났다 사라지면, 그 숫자들을 모두 더한 값을 맞히는 연습이에요. 주판 없이 <b>머릿속 주판</b>에 숫자를 하나씩 놓으면서 더해요. 주판식 암산의 원리는 <a href="/mental-math.html">주판식 암산 원리와 연습 순서</a>에 정리했어요.</p>
+<h2>추천 단계</h2>
+<ol class="steps">
+  <li><b>한 자리 · 3개 · 2초</b>로 시작해요. 처음엔 손가락을 살짝 움직여도 괜찮아요.</li>
+  <li>10번 중 8번 이상 맞히면 <b>숫자 개수</b>를 5개, 7개로 늘려요.</li>
+  <li>개수에 익숙해지면 <b>시간</b>을 1초, 0.7초로 줄여요.</li>
+  <li>한 자리가 편해지면 <b>두 자리</b>로 넘어가요.</li>
+</ol>
+<p class="note">빨리 지나가는 숫자가 눈에 부담이 되면 시간을 늘리고 쉬어 가며 하세요.</p>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+let nums=[], ans=0, solved=0, tried=0, timer=0, running=false, actx=null;
+function beep(f=880,d=0.06){ if(!$('beep').checked) return;
+  try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume();
+    const o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime; o.frequency.value=f; o.type='sine';
+    g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.15,t+0.005); g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t+d+0.02);}catch(_){} }
+function gen(){
+  const d=+$('digits').value, c=+$('count').value, lo=d===1?1:10**(d-1), hi=10**d-1; nums=[];
+  for(let i=0;i<c;i++){ let n; do{ n=ri(lo,hi);}while(i>0&&n===nums[i-1]); nums.push(n); }
+  ans=nums.reduce((a,b)=>a+b,0);
+}
+function show(list){
+  running=true; $('start').disabled=true; $('again').hidden=true;
+  $('answerRow').hidden=true; $('result').textContent=''; $('result').className='result'; $('recap').textContent=''; $('hint').textContent='';
+  const sp=+$('speed').value*1000, on=Math.max(180,sp*0.82), off=sp-on;
+  const seq=['3','2','1']; let i=0;
+  const big=$('big');
+  (function count(){ if(i<3){ big.textContent=seq[i++]; beep(520,0.05); timer=setTimeout(count,600); } else { big.textContent=''; timer=setTimeout(()=>step(0),400);} })();
+  function step(k){
+    if(k>=list.length){ big.textContent='?'; $('hint').textContent='합계를 입력하세요'; $('answerRow').hidden=false; $('ans').value=''; $('ans').focus(); running=false; return; }
+    big.textContent=list[k].toLocaleString('ko-KR'); beep();
+    timer=setTimeout(()=>{ big.textContent=''; timer=setTimeout(()=>step(k+1),off); },on);
+  }
+}
+function check(){
+  const v=parseInt($('ans').value.replace(/[^0-9]/g,''),10);
+  if(isNaN(v)){ $('ans').focus(); return; }
+  tried++; const ok=v===ans; if(ok) solved++;
+  $('result').textContent= ok?'정답이에요!':`아쉬워요. 정답은 ${ans.toLocaleString('ko-KR')}`;
+  $('result').className='result '+(ok?'ok':'bad');
+  $('recap').textContent=nums.map(n=>n.toLocaleString('ko-KR')).join(' + ')+' = '+ans.toLocaleString('ko-KR');
+  $('answerRow').hidden=true; $('big').textContent=ok?'○':'×';
+  $('score').textContent=`맞힘 ${solved} / ${tried}`;
+  $('start').disabled=false; $('start').textContent='다음 문제'; $('again').hidden=false; $('start').focus();
+}
+$('start').addEventListener('click',()=>{ if(running) return; clearTimeout(timer); gen(); show(nums); });
+$('again').addEventListener('click',()=>{ if(running) return; clearTimeout(timer); show(nums); });
+$('check').addEventListener('click',check);
+$('ans').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); check(); } });
+})();
+</script>
+
+</main>
+<footer>
+  <div class="links"><a href="/">주판 계산기</a><a href="/learn.html">주산 배우기</a><a href="/about.html">사이트 소개</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">문의하기</a></div>
+  <p>© 2026 jupan.co.kr</p>
+</footer>
+</div>
+</body>
+</html>

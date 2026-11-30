@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주판 곱셈 하는 법 | 구구단으로 자리 맞춰 더하기</title>
+<meta name="description" content="주판으로 곱셈하는 방법. 구구단 결과를 자리에 맞춰 더하는 원리와 두 자리×한 자리, 두 자리×두 자리 예제.">
+<link rel="canonical" href="https://jupan.co.kr/multiplication.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="온라인 주판">
+<meta property="og:title" content="주판 곱셈 하는 법 | 구구단으로 자리 맞춰 더하기">
+<meta property="og:description" content="주판으로 곱셈하는 방법. 구구단 결과를 자리에 맞춰 더하는 원리와 두 자리×한 자리, 두 자리×두 자리 예제.">
+<meta property="og:url" content="https://jupan.co.kr/multiplication.html">
+<meta property="og:image" content="https://jupan.co.kr/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600&family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: single reading column, 주판 bead colour as the only accent, number tables in mono */
+:root{
+  --bg:#f4f3ef; --fg:#1f2220; --muted:#5f655f; --line:#dcdad3; --accent:#c75a1a; --card:#fbfaf7; --code:#ecebe5;
+  --f-display:"Gowun Batang",serif; --f-body:"Gowun Dodum",system-ui,sans-serif; --f-num:"Azeret Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#1a1b1a;--fg:#e8e8e3;--muted:#a1a69f;--line:#333633;--accent:#ee8a4c;--card:#222422;--code:#2a2c2a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:720px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px;border-bottom:1px solid var(--line);margin-bottom:28px;gap:12px;flex-wrap:wrap}
+nav a{color:var(--fg);text-decoration:none}
+.home{font-family:var(--f-display);font-size:1.1rem}
+.cta{background:var(--accent);color:#fff!important;padding:8px 16px;border-radius:8px;font-size:.95rem}
+h1{font-family:var(--f-display);font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.3;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 32px}
+h2{font-family:var(--f-display);font-size:1.35rem;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font-size:1.05rem;margin:24px 0 6px}
+p{margin:0 0 14px}
+ul,ol{padding-left:1.3em;margin:0 0 14px}
+li{margin-bottom:4px}
+b{color:var(--accent);font-weight:600}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px}
+.toc ol{margin:0}
+.toc a{color:var(--fg)}
+.tbl{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap}
+th{font-size:.85rem;color:var(--muted);font-weight:normal}
+td.n{font-family:var(--f-num);font-weight:600}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0 18px}
+.ex .q{font-family:var(--f-num);font-weight:600;font-size:1.1rem;margin-bottom:6px}
+.ex ol{margin:0}
+.note{font-size:.95rem;color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:8px 0 20px}
+.mail code{font-family:var(--f-num);font-size:1.05rem;user-select:all}
+.mail button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+
+nav .navlinks{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav .navlinks a.learn{color:var(--fg);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0 24px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card strong{display:block;font-size:1.02rem;margin-bottom:4px;color:var(--fg)}
+.card span{font-size:.92rem;color:var(--muted);line-height:1.55;display:block}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-bottom:6px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.2em;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.15em;width:1.55em;height:1.55em;border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center;font-family:var(--f-num)}
+.mono{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.board{font-family:var(--f-num);background:var(--code);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:pre;line-height:1.5;font-size:.95rem}
+
+[hidden]{display:none!important}
+.card span.tag{display:inline-block}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8453616479908779" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="home" href="/">온라인 주판</a>
+  <div class="navlinks"><a class="learn" href="/learn.html">주산 배우기</a><a class="cta" href="/">주판 계산기 열기</a></div>
+</nav>
+<main>
+<h1>주판 곱셈 하는 법</h1>
+<p class="lead">주판 곱셈은 어렵지 않아요. <b>구구단으로 나온 값을 알맞은 자리에 더하는 것</b>을 반복하면 돼요. 덧셈과 보수를 할 줄 알면 바로 시작할 수 있어요. 아직 덧셈이 서툴다면 <a href="/guide.html">주판 사용법</a>부터 보고 오세요.</p>
+
+<h2>곱셈의 원리</h2>
+<p>23 × 4는 "20 × 4"와 "3 × 4"를 따로 구해서 더한 것과 같아요. 주판에서는 이렇게 쪼갠 작은 곱(부분곱)을 앞자리부터 하나씩 더해 나가요.</p>
+<ul>
+  <li>각 부분곱은 <b>구구단</b>으로 바로 나와요. 2 × 4 = 8, 3 × 4 = 12처럼요.</li>
+  <li>헷갈리는 건 <b>어느 자리에 더하느냐</b>예요. 원래 숫자의 자리값을 곱하면 돼요. 십의 자리 2는 실제로 20이니까 20 × 4 = 80, 즉 <b>십의 자리에 8</b>을 놓아요.</li>
+</ul>
+<table><thead><tr><th>곱하는 두 자리</th><th>결과가 들어갈 자리</th></tr></thead>
+<tbody>
+<tr><td>일 × 일</td><td>일의 자리부터</td></tr>
+<tr><td>십 × 일, 일 × 십</td><td>십의 자리부터</td></tr>
+<tr><td>십 × 십</td><td>백의 자리부터</td></tr>
+<tr><td>백 × 일</td><td>백의 자리부터</td></tr>
+</tbody></table>
+<p class="note">"부터"라는 말은 구구단 결과가 두 자리(예: 12)이면 한 자리 위까지 걸친다는 뜻이에요. 3 × 4 = 12를 일의 자리에 더하면 십의 자리에 1, 일의 자리에 2가 더해져요.</p>
+
+<h2>예제 1. 두 자리 × 한 자리</h2>
+<div class="ex"><div class="q">23 × 4 = 92</div>
+<ol class="steps">
+  <li>주판을 0으로 털어요.</li>
+  <li><b>2 × 4 = 8</b>. 2는 십의 자리라서 실제로는 80이에요. 십의 자리에 8을 놓아요. (주판: 80)</li>
+  <li><b>3 × 4 = 12</b>. 3은 일의 자리라서 12를 일의 자리부터 더해요. 십의 자리 8에 1을 더하고, 일의 자리에 2를 놓아요. 십의 자리 8 + 1은 5의 보수 없이 아래알을 하나 더 올리면 돼요. (주판: 92)</li>
+  <li>답은 <b>92</b>예요.</li>
+</ol></div>
+
+<div class="ex"><div class="q">36 × 7 = 252</div>
+<ol class="steps">
+  <li><b>3 × 7 = 21</b>. 십의 자리 계산이라 210이에요. 백의 자리에 2, 십의 자리에 1을 놓아요. (주판: 210)</li>
+  <li><b>6 × 7 = 42</b>. 일의 자리 계산이라 42를 더해요. 십의 자리 1 + 4 = 5는 <b>5의 보수</b>(+4 = +5 −1)로, 일의 자리에 2를 놓아요. (주판: 252)</li>
+  <li>답은 <b>252</b>예요.</li>
+</ol></div>
+
+<h2>예제 2. 두 자리 × 두 자리</h2>
+<p>곱하는 수가 두 자리면 부분곱이 4개가 돼요. 순서대로 하나씩 더하면 돼요.</p>
+<div class="ex"><div class="q">24 × 13 = 312</div>
+<ol class="steps">
+  <li><b>20 × 10 = 200</b> (2 × 1 = 2를 백의 자리에) → 주판: 200</li>
+  <li><b>4 × 10 = 40</b> (4 × 1 = 4를 십의 자리에) → 주판: 240</li>
+  <li><b>20 × 3 = 60</b> (2 × 3 = 6을 십의 자리에) → 주판: 300. 십의 자리 4 + 6은 <b>10의 보수</b>(+6 = −4 +10)를 써요.</li>
+  <li><b>4 × 3 = 12</b> (일의 자리부터) → 주판: 312</li>
+  <li>답은 <b>312</b>예요.</li>
+</ol></div>
+
+<h2>잘 틀리는 부분</h2>
+<ul>
+  <li><b>자리를 하나씩 밀려 놓는 실수</b>: 부분곱마다 "이건 몇 × 몇 자리인지"를 먼저 말하고 놓으면 줄어요.</li>
+  <li><b>구구단 결과가 한 자리일 때</b>: 2 × 4 = 08처럼 앞에 0이 있다고 생각하면 자리를 맞추기 쉬워요.</li>
+  <li><b>더하다가 보수를 놓치는 실수</b>: 곱셈은 결국 덧셈의 반복이라 보수가 자주 나와요. 보수가 헷갈리면 <a href="/complements.html">보수 표</a>로 복습하세요.</li>
+</ul>
+
+<h2>연습해 보기</h2>
+<p>아래 문제를 <a href="/">온라인 주판</a>에서 풀어 보세요. 계산기의 <b>연습</b> 모드 6단계에서도 두 자리 × 한 자리 문제를 계속 풀 수 있어요.</p>
+<details><summary>문제 5개 (눌러서 정답 보기)</summary>
+<ol class="mono">
+  <li>12 × 3 = 36</li><li>45 × 6 = 270</li><li>78 × 9 = 702</li><li>31 × 22 = 682</li><li>57 × 14 = 798</li>
+</ol></details>
+<p>문제지를 인쇄해서 풀고 싶으면 <a href="/worksheet.html">연습문제지 만들기</a>를 써 보세요.</p>
+
+</main>
+<footer>
+  <div class="links"><a href="/">주판 계산기</a><a href="/learn.html">주산 배우기</a><a href="/about.html">사이트 소개</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">문의하기</a></div>
+  <p>© 2026 jupan.co.kr</p>
+</footer>
+</div>
+</body>
+</html>

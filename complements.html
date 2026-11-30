@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5의 보수·10의 보수 표 | 주판 덧셈·뺄셈 공식 정리</title>
+<meta name="description" content="주판 5의 보수, 10의 보수를 표로 정리했어요. 덧셈·뺄셈 공식, 두 보수를 함께 쓰는 경우, 연습문제까지.">
+<link rel="canonical" href="https://jupan.co.kr/complements.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="온라인 주판">
+<meta property="og:title" content="5의 보수·10의 보수 표 | 주판 덧셈·뺄셈 공식 정리">
+<meta property="og:description" content="주판 5의 보수, 10의 보수를 표로 정리했어요. 덧셈·뺄셈 공식, 두 보수를 함께 쓰는 경우, 연습문제까지.">
+<meta property="og:url" content="https://jupan.co.kr/complements.html">
+<meta property="og:image" content="https://jupan.co.kr/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600&family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: single reading column, 주판 bead colour as the only accent, number tables in mono */
+:root{
+  --bg:#f4f3ef; --fg:#1f2220; --muted:#5f655f; --line:#dcdad3; --accent:#c75a1a; --card:#fbfaf7; --code:#ecebe5;
+  --f-display:"Gowun Batang",serif; --f-body:"Gowun Dodum",system-ui,sans-serif; --f-num:"Azeret Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#1a1b1a;--fg:#e8e8e3;--muted:#a1a69f;--line:#333633;--accent:#ee8a4c;--card:#222422;--code:#2a2c2a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:720px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px;border-bottom:1px solid var(--line);margin-bottom:28px;gap:12px;flex-wrap:wrap}
+nav a{color:var(--fg);text-decoration:none}
+.home{font-family:var(--f-display);font-size:1.1rem}
+.cta{background:var(--accent);color:#fff!important;padding:8px 16px;border-radius:8px;font-size:.95rem}
+h1{font-family:var(--f-display);font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.3;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 32px}
+h2{font-family:var(--f-display);font-size:1.35rem;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font-size:1.05rem;margin:24px 0 6px}
+p{margin:0 0 14px}
+ul,ol{padding-left:1.3em;margin:0 0 14px}
+li{margin-bottom:4px}
+b{color:var(--accent);font-weight:600}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px}
+.toc ol{margin:0}
+.toc a{color:var(--fg)}
+.tbl{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap}
+th{font-size:.85rem;color:var(--muted);font-weight:normal}
+td.n{font-family:var(--f-num);font-weight:600}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0 18px}
+.ex .q{font-family:var(--f-num);font-weight:600;font-size:1.1rem;margin-bottom:6px}
+.ex ol{margin:0}
+.note{font-size:.95rem;color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:8px 0 20px}
+.mail code{font-family:var(--f-num);font-size:1.05rem;user-select:all}
+.mail button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+
+nav .navlinks{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav .navlinks a.learn{color:var(--fg);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0 24px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card strong{display:block;font-size:1.02rem;margin-bottom:4px;color:var(--fg)}
+.card span{font-size:.92rem;color:var(--muted);line-height:1.55;display:block}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-bottom:6px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.2em;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.15em;width:1.55em;height:1.55em;border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center;font-family:var(--f-num)}
+.mono{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.board{font-family:var(--f-num);background:var(--code);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:pre;line-height:1.5;font-size:.95rem}
+
+[hidden]{display:none!important}
+.card span.tag{display:inline-block}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8453616479908779" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="home" href="/">온라인 주판</a>
+  <div class="navlinks"><a class="learn" href="/learn.html">주산 배우기</a><a class="cta" href="/">주판 계산기 열기</a></div>
+</nav>
+<main>
+<h1>5의 보수·10의 보수 표</h1>
+<p class="lead">주판 덧셈·뺄셈에서 막히는 순간은 거의 다 <b>보수</b> 때문이에요. 이 페이지는 외워 두면 좋은 공식을 표 하나로 모았어요. 원리 설명은 <a href="/guide.html#add">주판 사용법</a>에 있어요.</p>
+
+<h2>보수란?</h2>
+<ul>
+  <li><b>5의 보수</b>: 더해서 5가 되는 짝이에요. 1↔4, 2↔3</li>
+  <li><b>10의 보수</b>: 더해서 10이 되는 짝이에요. 1↔9, 2↔8, 3↔7, 4↔6, 5↔5</li>
+</ul>
+<p>주판은 한 자리에 아래알 4개와 윗알 1개(5)밖에 없어요. 그래서 알이 모자라거나 자리가 넘칠 때, 보수를 써서 "크게 더하고 조금 빼거나", "크게 빼고 조금 더해요".</p>
+
+<h2>덧셈 공식</h2>
+<h3>5의 보수 덧셈 (아래알이 모자랄 때)</h3>
+<div class="tbl"><table><thead><tr><th>더할 수</th><th>주판에서 하는 일</th><th>예</th></tr></thead><tbody>
+<tr><td class="n">+1</td><td>윗알 5를 내리고, 아래알 4를 뺀다</td><td class="mono">4 + 1 = 5</td></tr>
+<tr><td class="n">+2</td><td>윗알 5를 내리고, 아래알 3을 뺀다</td><td class="mono">3 + 2 = 5, 4 + 2 = 6</td></tr>
+<tr><td class="n">+3</td><td>윗알 5를 내리고, 아래알 2를 뺀다</td><td class="mono">2 + 3 = 5, 4 + 3 = 7</td></tr>
+<tr><td class="n">+4</td><td>윗알 5를 내리고, 아래알 1을 뺀다</td><td class="mono">1 + 4 = 5, 3 + 4 = 7</td></tr>
+</tbody></table></div>
+
+<h3>10의 보수 덧셈 (그 자리가 넘칠 때)</h3>
+<div class="tbl"><table><thead><tr><th>더할 수</th><th>주판에서 하는 일</th><th>예</th></tr></thead><tbody>
+<tr><td class="n">+9</td><td>그 자리에서 1을 빼고, 왼쪽 자리에 1을 더한다</td><td class="mono">3 + 9 = 12</td></tr>
+<tr><td class="n">+8</td><td>2를 빼고, 왼쪽에 1</td><td class="mono">3 + 8 = 11</td></tr>
+<tr><td class="n">+7</td><td>3을 빼고, 왼쪽에 1</td><td class="mono">8 + 7 = 15</td></tr>
+<tr><td class="n">+6</td><td>4를 빼고, 왼쪽에 1</td><td class="mono">4 + 6 = 10</td></tr>
+<tr><td class="n">+5</td><td>5를 빼고, 왼쪽에 1</td><td class="mono">7 + 5 = 12</td></tr>
+<tr><td class="n">+4</td><td>6을 빼고, 왼쪽에 1</td><td class="mono">9 + 4 = 13</td></tr>
+<tr><td class="n">+3</td><td>7을 빼고, 왼쪽에 1</td><td class="mono">8 + 3 = 11</td></tr>
+<tr><td class="n">+2</td><td>8을 빼고, 왼쪽에 1</td><td class="mono">9 + 2 = 11</td></tr>
+<tr><td class="n">+1</td><td>9를 빼고, 왼쪽에 1</td><td class="mono">9 + 1 = 10</td></tr>
+</tbody></table></div>
+
+<h2>뺄셈 공식</h2>
+<h3>5의 보수 뺄셈 (아래알이 모자랄 때)</h3>
+<div class="tbl"><table><thead><tr><th>뺄 수</th><th>주판에서 하는 일</th><th>예</th></tr></thead><tbody>
+<tr><td class="n">−1</td><td>윗알 5를 올리고, 아래알 4를 더한다</td><td class="mono">5 − 1 = 4</td></tr>
+<tr><td class="n">−2</td><td>윗알 5를 올리고, 아래알 3을 더한다</td><td class="mono">6 − 2 = 4</td></tr>
+<tr><td class="n">−3</td><td>윗알 5를 올리고, 아래알 2를 더한다</td><td class="mono">7 − 3 = 4</td></tr>
+<tr><td class="n">−4</td><td>윗알 5를 올리고, 아래알 1을 더한다</td><td class="mono">5 − 4 = 1</td></tr>
+</tbody></table></div>
+
+<h3>10의 보수 뺄셈 (그 자리 수가 모자랄 때)</h3>
+<div class="tbl"><table><thead><tr><th>뺄 수</th><th>주판에서 하는 일</th><th>예</th></tr></thead><tbody>
+<tr><td class="n">−9</td><td>왼쪽 자리에서 1을 빼고, 그 자리에 1을 더한다</td><td class="mono">12 − 9 = 3</td></tr>
+<tr><td class="n">−8</td><td>왼쪽에서 1 빼고, 2를 더한다</td><td class="mono">11 − 8 = 3</td></tr>
+<tr><td class="n">−7</td><td>왼쪽에서 1 빼고, 3을 더한다</td><td class="mono">15 − 7 = 8</td></tr>
+<tr><td class="n">−6</td><td>왼쪽에서 1 빼고, 4를 더한다</td><td class="mono">10 − 6 = 4</td></tr>
+<tr><td class="n">−5</td><td>왼쪽에서 1 빼고, 5를 더한다</td><td class="mono">12 − 5 = 7</td></tr>
+<tr><td class="n">−4</td><td>왼쪽에서 1 빼고, 6을 더한다</td><td class="mono">13 − 4 = 9</td></tr>
+<tr><td class="n">−3</td><td>왼쪽에서 1 빼고, 7을 더한다</td><td class="mono">11 − 3 = 8</td></tr>
+<tr><td class="n">−2</td><td>왼쪽에서 1 빼고, 8을 더한다</td><td class="mono">11 − 2 = 9</td></tr>
+<tr><td class="n">−1</td><td>왼쪽에서 1 빼고, 9를 더한다</td><td class="mono">10 − 1 = 9</td></tr>
+</tbody></table></div>
+
+<h2>두 보수를 함께 쓰는 경우</h2>
+<p>10의 보수를 쓰는 도중에 다시 5의 보수가 필요한 경우가 있어요. 처음엔 어렵지만 순서만 지키면 돼요.</p>
+<div class="ex"><div class="q">6 + 7 = 13</div>
+<ol class="steps">
+  <li>일의 자리 6에 7을 바로 더할 수 없어요. <b>10의 보수</b>로 "3을 빼고 왼쪽에 1"을 해야 해요.</li>
+  <li>그런데 6(윗알 + 아래알 1개)에서 3을 바로 뺄 수 없어요. <b>5의 보수</b>로 "윗알 5를 올리고 아래알 2를 더해요". 일의 자리는 3이 돼요.</li>
+  <li>왼쪽 십의 자리에 1을 더해요. 답은 <b>13</b>이에요.</li>
+</ol></div>
+<div class="ex"><div class="q">12 − 7 = 5</div>
+<ol class="steps">
+  <li>일의 자리 2에서 7을 뺄 수 없어요. <b>10의 보수</b>로 "왼쪽에서 1을 빼고 3을 더해요".</li>
+  <li>십의 자리 1을 빼요.</li>
+  <li>일의 자리 2에 3을 바로 더할 수 없어요(아래알이 2개만 남음). <b>5의 보수</b>로 "윗알 5를 내리고 아래알 2를 빼요". 답은 <b>5</b>예요.</li>
+</ol></div>
+
+<h2>외우는 요령</h2>
+<ul>
+  <li>소리 내서 "+4는 +5 −1", "+7은 −3 +10"처럼 짝으로 외워요.</li>
+  <li>짝 숫자를 손가락으로 만들어 보기: 한 손에 3을 펴면 접힌 손가락은 2(5의 보수), 두 손에 7을 펴면 접힌 손가락은 3(10의 보수)이에요.</li>
+  <li>하루 5분씩 아래 연습문제를 주판으로 풀어요. 머리로 생각하지 않고 손이 먼저 움직일 때까지 반복하는 게 핵심이에요.</li>
+</ul>
+
+<h2>연습문제</h2>
+<details><summary>5의 보수 (눌러서 정답 보기)</summary>
+<ol class="mono"><li>4 + 3 = 7</li><li>3 + 4 = 7</li><li>2 + 3 = 5</li><li>7 − 4 = 3</li><li>6 − 3 = 3</li><li>5 − 2 = 3</li></ol></details>
+<details><summary>10의 보수 (눌러서 정답 보기)</summary>
+<ol class="mono"><li>8 + 4 = 12</li><li>9 + 9 = 18</li><li>4 + 8 = 12</li><li>20 − 6 = 14</li><li>15 − 9 = 6</li><li>11 − 4 = 7</li></ol></details>
+<details><summary>두 보수 함께 (눌러서 정답 보기)</summary>
+<ol class="mono"><li>5 + 6 = 11</li><li>6 + 6 = 12</li><li>6 + 8 = 14</li><li>11 − 6 = 5</li><li>13 − 8 = 5</li><li>14 − 8 = 6</li></ol></details>
+<p>더 많은 문제는 <a href="/worksheet.html">연습문제지 만들기</a>나 계산기의 <b>연습</b> 모드에서 풀 수 있어요.</p>
+
+</main>
+<footer>
+  <div class="links"><a href="/">주판 계산기</a><a href="/learn.html">주산 배우기</a><a href="/about.html">사이트 소개</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">문의하기</a></div>
+  <p>© 2026 jupan.co.kr</p>
+</footer>
+</div>
+</body>
+</html>

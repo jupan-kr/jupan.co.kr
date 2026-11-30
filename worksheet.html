@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주산 연습문제지 만들기 | 가감산·곱셈·나눗셈 인쇄</title>
+<meta name="description" content="주산 연습문제지를 무료로 만들어 인쇄하세요. 가감산 세로셈, 곱셈, 나눗셈을 자릿수와 문제 수를 골라 정답지와 함께.">
+<link rel="canonical" href="https://jupan.co.kr/worksheet.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="온라인 주판">
+<meta property="og:title" content="주산 연습문제지 만들기 | 가감산·곱셈·나눗셈 인쇄">
+<meta property="og:description" content="주산 연습문제지를 무료로 만들어 인쇄하세요. 가감산 세로셈, 곱셈, 나눗셈을 자릿수와 문제 수를 골라 정답지와 함께.">
+<meta property="og:url" content="https://jupan.co.kr/worksheet.html">
+<meta property="og:image" content="https://jupan.co.kr/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600&family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: single reading column, 주판 bead colour as the only accent, number tables in mono */
+:root{
+  --bg:#f4f3ef; --fg:#1f2220; --muted:#5f655f; --line:#dcdad3; --accent:#c75a1a; --card:#fbfaf7; --code:#ecebe5;
+  --f-display:"Gowun Batang",serif; --f-body:"Gowun Dodum",system-ui,sans-serif; --f-num:"Azeret Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#1a1b1a;--fg:#e8e8e3;--muted:#a1a69f;--line:#333633;--accent:#ee8a4c;--card:#222422;--code:#2a2c2a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:720px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px;border-bottom:1px solid var(--line);margin-bottom:28px;gap:12px;flex-wrap:wrap}
+nav a{color:var(--fg);text-decoration:none}
+.home{font-family:var(--f-display);font-size:1.1rem}
+.cta{background:var(--accent);color:#fff!important;padding:8px 16px;border-radius:8px;font-size:.95rem}
+h1{font-family:var(--f-display);font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.3;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 32px}
+h2{font-family:var(--f-display);font-size:1.35rem;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font-size:1.05rem;margin:24px 0 6px}
+p{margin:0 0 14px}
+ul,ol{padding-left:1.3em;margin:0 0 14px}
+li{margin-bottom:4px}
+b{color:var(--accent);font-weight:600}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px}
+.toc ol{margin:0}
+.toc a{color:var(--fg)}
+.tbl{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap}
+th{font-size:.85rem;color:var(--muted);font-weight:normal}
+td.n{font-family:var(--f-num);font-weight:600}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0 18px}
+.ex .q{font-family:var(--f-num);font-weight:600;font-size:1.1rem;margin-bottom:6px}
+.ex ol{margin:0}
+.note{font-size:.95rem;color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:8px 0 20px}
+.mail code{font-family:var(--f-num);font-size:1.05rem;user-select:all}
+.mail button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+
+nav .navlinks{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav .navlinks a.learn{color:var(--fg);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0 24px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card strong{display:block;font-size:1.02rem;margin-bottom:4px;color:var(--fg)}
+.card span{font-size:.92rem;color:var(--muted);line-height:1.55;display:block}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-bottom:6px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.2em;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.15em;width:1.55em;height:1.55em;border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center;font-family:var(--f-num)}
+.mono{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.board{font-family:var(--f-num);background:var(--code);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:pre;line-height:1.5;font-size:.95rem}
+
+.controls{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:6px 0 14px}
+.controls label{display:flex;flex-direction:column;gap:4px;font-size:.88rem;color:var(--muted)}
+.controls select{font:inherit;font-size:.95rem;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.controls .chk{flex-direction:row;align-items:center;gap:8px;color:var(--fg)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.btn{font:inherit;font-size:.95rem;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.btn.go{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sheet-head{display:none}
+.sheet{display:grid;gap:14px 10px}
+.sheet.col{grid-template-columns:repeat(auto-fill,minmax(5.6em,1fr))}
+.sheet.row{grid-template-columns:repeat(auto-fill,minmax(13em,1fr))}
+.prob{border:1px solid var(--line);border-radius:8px;padding:8px 8px 6px;background:var(--card);font-family:var(--f-num);font-variant-numeric:tabular-nums;break-inside:avoid}
+.prob .no{font-size:.72rem;color:var(--muted);font-family:var(--f-body)}
+.col .prob .nums{text-align:right;font-size:1.02rem;line-height:1.45}
+.col .prob .ans{border-top:1.5px solid var(--fg);margin-top:4px;min-height:1.6em;text-align:right;font-weight:600;color:var(--accent)}
+.row .prob{display:flex;align-items:baseline;gap:8px;font-size:1.05rem}
+.row .prob .ans{flex:1;border-bottom:1.5px solid var(--fg);min-height:1.4em;text-align:center;font-weight:600;color:var(--accent)}
+.hide-ans .ans span{visibility:hidden}
+.anskey{display:none}
+@media print{
+  nav,footer,.controls,.actions,.lead,.noprint,h2.noprint{display:none!important}
+  body{background:#fff;color:#000;font-size:13px;padding:0}
+  .wrap{max-width:none}
+  h1{font-size:18px;margin:0 0 6px}
+  .sheet-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px;gap:10px}
+  .prob{background:#fff;border-color:#999}
+  .col .prob .ans,.row .prob .ans{color:#000}
+  .anskey.on{display:block;break-before:page}
+  .anskey h2{font-size:15px;border:0;margin:0 0 8px;padding:0}
+  .anskey ol{columns:4;font-family:var(--f-num);font-size:12px}
+}
+
+[hidden]{display:none!important}
+.card span.tag{display:inline-block}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8453616479908779" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="home" href="/">온라인 주판</a>
+  <div class="navlinks"><a class="learn" href="/learn.html">주산 배우기</a><a class="cta" href="/">주판 계산기 열기</a></div>
+</nav>
+<main>
+<h1>주산 연습문제지 만들기</h1>
+<p class="lead">종류와 자릿수를 고르면 주산 연습문제가 바로 만들어져요. 화면에서 풀어도 되고, <b>인쇄하기</b>로 종이 문제지로 뽑을 수도 있어요.</p>
+
+<div class="controls noprint">
+  <label for="kind">문제 종류
+    <select id="kind">
+      <option value="add">가감산 (세로 덧셈·뺄셈)</option>
+      <option value="mul">곱셈</option>
+      <option value="div">나눗셈 (나누어떨어짐)</option>
+    </select></label>
+  <label for="digits" id="lab-digits">자릿수
+    <select id="digits"><option value="1">한 자리</option><option value="2" selected>두 자리</option><option value="3">세 자리</option></select></label>
+  <label for="rows" id="lab-rows">줄 수 (구수)
+    <select id="rows"><option>3</option><option selected>5</option><option>7</option><option>10</option></select></label>
+  <label for="mtype" id="lab-mtype" hidden>형식
+    <select id="mtype"></select></label>
+  <label for="count">문제 수
+    <select id="count"><option>10</option><option selected>20</option><option>30</option><option>40</option></select></label>
+  <label class="chk" for="minus" id="lab-minus"><input type="checkbox" id="minus" checked> 뺄셈 섞기</label>
+  <label class="chk" for="withkey"><input type="checkbox" id="withkey" checked> 정답지 같이 인쇄</label>
+</div>
+<div class="actions noprint">
+  <button class="btn go" id="make">새 문제 만들기</button>
+  <button class="btn" id="toggle" aria-pressed="false">정답 보기</button>
+  <button class="btn" id="print">인쇄하기</button>
+</div>
+<div class="sheet-head"><span id="sheet-title"></span><span>이름: ____________</span><span>날짜: ________</span><span>점수: ______</span></div>
+<div class="sheet col hide-ans" id="sheet" aria-live="polite"></div>
+<section class="anskey" id="anskey"><h2>정답</h2><ol id="keylist"></ol></section>
+
+<h2 class="noprint">이렇게 쓰세요</h2>
+<ul class="noprint">
+  <li><b>가감산</b>은 주산 문제지에서 가장 많이 나오는 세로 형식이에요. 위에서부터 차례로 주판에 더하고 빼서 맨 아래 칸에 답을 적어요. 빼는 수에는 <b>−</b> 표시가 붙어요. 계산 중간에 값이 0보다 작아지지 않게 만들어져요.</li>
+  <li><b>곱셈·나눗셈</b>은 가로 형식이에요. 나눗셈은 모두 나누어떨어지는 문제만 나와요.</li>
+  <li><b>인쇄하기</b>를 누르면 이름·날짜·점수 칸이 있는 문제지가 인쇄돼요. "정답지 같이 인쇄"를 켜 두면 다음 장에 정답이 나와요.</li>
+  <li>문제는 누를 때마다 새로 만들어져요. 같은 문제지를 다시 쓰려면 인쇄해 두세요.</li>
+</ul>
+<p class="noprint">풀이 방법이 궁금하면 <a href="/complements.html">보수 표</a>, <a href="/multiplication.html">곱셈</a>, <a href="/division.html">나눗셈</a> 페이지를 보세요.</p>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const MT={mul:[['2x1','두 자리 × 한 자리'],['3x1','세 자리 × 한 자리'],['2x2','두 자리 × 두 자리']],
+          div:[['2/1','두 자리 ÷ 한 자리'],['3/1','세 자리 ÷ 한 자리'],['3/2','세 자리 ÷ 두 자리']]};
+const lo=d=>d===1?1:10**(d-1), hi=d=>10**d-1;
+let probs=[];
+function setupKind(){
+  const k=$('kind').value, add=k==='add';
+  $('lab-digits').hidden=!add; $('lab-rows').hidden=!add; $('lab-minus').hidden=!add; $('lab-mtype').hidden=add;
+  if(!add){ $('mtype').innerHTML=MT[k].map(([v,t])=>`<option value="${v}">${t}</option>`).join(''); }
+}
+function genAdd(d,rows,minus){
+  const nums=[]; let sum=0;
+  for(let i=0;i<rows;i++){
+    let n=ri(lo(d),hi(d));
+    let neg = minus && i>0 && Math.random()<0.4 && sum-lo(d)>=0;
+    if(neg){ n=ri(lo(d),Math.min(hi(d),sum)); sum-=n; nums.push(-n); }
+    else { sum+=n; nums.push(n); }
+  }
+  return {nums,ans:sum};
+}
+function genMul(t){
+  const [a,b]=t.split('x').map(Number);
+  let x=ri(lo(a),hi(a)), y=ri(b===1?2:lo(b),hi(b));
+  return {text:`${x} × ${y}`,ans:x*y};
+}
+function genDiv(t){
+  const [a,b]=t.split('/').map(Number);
+  for(let tries=0;tries<200;tries++){
+    const y=ri(b===1?2:lo(b),hi(b)); const qmin=Math.ceil(lo(a)/y), qmax=Math.floor(hi(a)/y);
+    if(qmin>qmax||qmax<2) continue;
+    const q=ri(Math.max(2,qmin),qmax); return {text:`${q*y} ÷ ${y}`,ans:q};
+  }
+  return {text:'84 ÷ 4',ans:21};
+}
+const fmt=n=>n.toLocaleString('ko-KR');
+function make(){
+  const k=$('kind').value, cnt=+$('count').value; probs=[];
+  for(let i=0;i<cnt;i++){
+    if(k==='add') probs.push(genAdd(+$('digits').value,+$('rows').value,$('minus').checked));
+    else if(k==='mul') probs.push(genMul($('mtype').value));
+    else probs.push(genDiv($('mtype').value));
+  }
+  const sheet=$('sheet'); sheet.className='sheet '+(k==='add'?'col':'row')+(showing?'':' hide-ans');
+  sheet.innerHTML=probs.map((p,i)=> k==='add'
+    ? `<div class="prob"><div class="no">${i+1}</div><div class="nums">${p.nums.map(n=>n<0?'−'+fmt(-n):fmt(n)).join('<br>')}</div><div class="ans"><span>${fmt(p.ans)}</span></div></div>`
+    : `<div class="prob"><span class="no">${i+1}</span><span>${p.text} =</span><span class="ans"><span>${fmt(p.ans)}</span></span></div>`).join('');
+  $('keylist').innerHTML=probs.map(p=>`<li>${fmt(p.ans)}</li>`).join('');
+  const kindText=$('kind').selectedOptions[0].text.split(' (')[0];
+  const sub=k==='add'?`${$('digits').selectedOptions[0].text} ${$('rows').value}구`:$('mtype').selectedOptions[0].text;
+  $('sheet-title').textContent=`주산 연습문제 · ${kindText} · ${sub}`;
+}
+let showing=false;
+$('toggle').addEventListener('click',()=>{ showing=!showing; $('sheet').classList.toggle('hide-ans',!showing);
+  $('toggle').setAttribute('aria-pressed',showing); $('toggle').textContent=showing?'정답 숨기기':'정답 보기'; });
+$('make').addEventListener('click',make);
+['kind'].forEach(id=>$(id).addEventListener('change',()=>{setupKind();make();}));
+['digits','rows','mtype','count','minus'].forEach(id=>$(id).addEventListener('change',make));
+$('withkey').addEventListener('change',()=>$('anskey').classList.toggle('on',$('withkey').checked));
+$('anskey').classList.toggle('on',$('withkey').checked);
+$('print').addEventListener('click',()=>{ const was=showing; if(was){$('sheet').classList.add('hide-ans');}
+  window.print(); if(was){$('sheet').classList.remove('hide-ans');} });
+setupKind(); make();
+})();
+</script>
+
+</main>
+<footer>
+  <div class="links"><a href="/">주판 계산기</a><a href="/learn.html">주산 배우기</a><a href="/about.html">사이트 소개</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">문의하기</a></div>
+  <p>© 2026 jupan.co.kr</p>
+</footer>
+</div>
+</body>
+</html>

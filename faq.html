@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주산 자주 묻는 질문 | 시작 나이, 주판 고르기, 연습 방법</title>
+<meta name="description" content="주산은 몇 살부터 배울까, 주판은 어떤 걸 살까, 하루 얼마나 연습할까 등 자주 묻는 질문을 모았어요.">
+<link rel="canonical" href="https://jupan.co.kr/faq.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="온라인 주판">
+<meta property="og:title" content="주산 자주 묻는 질문 | 시작 나이, 주판 고르기, 연습 방법">
+<meta property="og:description" content="주산은 몇 살부터 배울까, 주판은 어떤 걸 살까, 하루 얼마나 연습할까 등 자주 묻는 질문을 모았어요.">
+<meta property="og:url" content="https://jupan.co.kr/faq.html">
+<meta property="og:image" content="https://jupan.co.kr/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600&family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: single reading column, 주판 bead colour as the only accent, number tables in mono */
+:root{
+  --bg:#f4f3ef; --fg:#1f2220; --muted:#5f655f; --line:#dcdad3; --accent:#c75a1a; --card:#fbfaf7; --code:#ecebe5;
+  --f-display:"Gowun Batang",serif; --f-body:"Gowun Dodum",system-ui,sans-serif; --f-num:"Azeret Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#1a1b1a;--fg:#e8e8e3;--muted:#a1a69f;--line:#333633;--accent:#ee8a4c;--card:#222422;--code:#2a2c2a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:720px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px;border-bottom:1px solid var(--line);margin-bottom:28px;gap:12px;flex-wrap:wrap}
+nav a{color:var(--fg);text-decoration:none}
+.home{font-family:var(--f-display);font-size:1.1rem}
+.cta{background:var(--accent);color:#fff!important;padding:8px 16px;border-radius:8px;font-size:.95rem}
+h1{font-family:var(--f-display);font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.3;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 32px}
+h2{font-family:var(--f-display);font-size:1.35rem;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font-size:1.05rem;margin:24px 0 6px}
+p{margin:0 0 14px}
+ul,ol{padding-left:1.3em;margin:0 0 14px}
+li{margin-bottom:4px}
+b{color:var(--accent);font-weight:600}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px}
+.toc ol{margin:0}
+.toc a{color:var(--fg)}
+.tbl{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap}
+th{font-size:.85rem;color:var(--muted);font-weight:normal}
+td.n{font-family:var(--f-num);font-weight:600}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0 18px}
+.ex .q{font-family:var(--f-num);font-weight:600;font-size:1.1rem;margin-bottom:6px}
+.ex ol{margin:0}
+.note{font-size:.95rem;color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:8px 0 20px}
+.mail code{font-family:var(--f-num);font-size:1.05rem;user-select:all}
+.mail button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+
+nav .navlinks{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav .navlinks a.learn{color:var(--fg);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0 24px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card strong{display:block;font-size:1.02rem;margin-bottom:4px;color:var(--fg)}
+.card span{font-size:.92rem;color:var(--muted);line-height:1.55;display:block}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-bottom:6px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.2em;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.15em;width:1.55em;height:1.55em;border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center;font-family:var(--f-num)}
+.mono{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.board{font-family:var(--f-num);background:var(--code);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:pre;line-height:1.5;font-size:.95rem}
+
+[hidden]{display:none!important}
+.card span.tag{display:inline-block}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "주산은 몇 살부터 배우면 좋나요?", "acceptedAnswer": {"@type": "Answer", "text": "정해진 나이는 없어요. 보통 1부터 10까지 수를 세고 숫자를 읽을 수 있으면 시작할 수 있고, 많은 아이들이 초등학교 저학년 무렵 시작해요. 어른도 언제든 배울 수 있어요. 처음에는 숫자 놓기와 알 튕기기에 익숙해지는 것부터 하면 돼요."}}, {"@type": "Question", "name": "주판은 어떤 걸 사야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "요즘 학원과 교재는 대부분 윗알 1개, 아래알 4개(1/4) 주판을 써요. 자릿수는 연습용으로 15~23자리가 많이 쓰여요. 아이 손에는 알이 너무 작지 않은 것이 좋고, 알이 부드럽게 움직이는지 확인하세요. 이 사이트의 온라인 주판도 1/4 주판이라 같은 방법으로 연습할 수 있어요."}}, {"@type": "Question", "name": "계산기가 있는데 주산을 배울 필요가 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "빠른 계산만 보면 계산기가 편해요. 주산은 계산 결과보다 자릿값을 손으로 익히고, 집중해서 순서대로 계산하는 연습에 의미가 있어요. 주판에 익숙해지면 주판식 암산으로 이어 갈 수도 있어요."}}, {"@type": "Question", "name": "하루에 얼마나 연습하면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "하루 10~20분씩 매일 하는 것을 추천해요. 길게 한 번 하는 것보다 짧게 자주 하는 게 손에 잘 익어요."}}, {"@type": "Question", "name": "보수가 자꾸 헷갈려요.", "acceptedAnswer": {"@type": "Answer", "text": "보수는 처음에 누구나 헷갈려요. \"+4는 +5 −1\"처럼 짝을 소리 내서 외우고, 보수 표의 연습문제를 손이 먼저 움직일 때까지 반복해 보세요."}}, {"@type": "Question", "name": "주산 급수 시험이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 여러 주산·암산 단체에서 급수 시험과 대회를 열고 있어요. 단체마다 급수 이름과 문제 형식이 조금씩 달라서, 다니는 학원이나 응시하려는 단체의 안내를 확인하는 게 정확해요."}}, {"@type": "Question", "name": "이 사이트의 주판은 실제 주판과 똑같이 쓰면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 알을 누르거나 위아래로 밀면 실제 주판처럼 움직여요. 아래알 중 바깥쪽 알을 누르면 그 안쪽 알까지 같이 움직이는 것도 실제와 같아요. 가장 오른쪽 막대가 일의 자리예요. 자세한 사용법은 이 온라인 주판 쓰는 법에 있어요."}}, {"@type": "Question", "name": "휴대폰에서 주판이 너무 작아요.", "acceptedAnswer": {"@type": "Answer", "text": "17자리라서 세로 화면에서는 알이 작아 보여요. 휴대폰을 옆으로 눕히면 화면이 가로로 커져서 누르기 편해요."}}, {"@type": "Question", "name": "소리가 안 나요.", "acceptedAnswer": {"@type": "Answer", "text": "휴대폰이 무음 모드인지 확인해 주세요. 위쪽 소리 메뉴가 소리 끔으로 되어 있지 않은지도 봐주세요. 그래도 안 나면 문의하기로 기기와 브라우저 이름을 알려주세요."}}, {"@type": "Question", "name": "연습 기록이 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "고른 언어, 소리, 연습 단계만 내 브라우저에 저장되고, 점수 기록은 저장되지 않아요. 회원가입 없이 쓰는 사이트라서 개인정보도 받지 않아요."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8453616479908779" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="home" href="/">온라인 주판</a>
+  <div class="navlinks"><a class="learn" href="/learn.html">주산 배우기</a><a class="cta" href="/">주판 계산기 열기</a></div>
+</nav>
+<main>
+<h1>자주 묻는 질문</h1>
+<p class="lead">주산을 처음 시작할 때 많이 궁금해하는 것과 이 사이트 사용에 관한 질문을 모았어요. 질문을 누르면 답이 열려요.</p>
+<details><summary>주산은 몇 살부터 배우면 좋나요?</summary><p>정해진 나이는 없어요. 보통 1부터 10까지 수를 세고 숫자를 읽을 수 있으면 시작할 수 있고, 많은 아이들이 초등학교 저학년 무렵 시작해요. 어른도 언제든 배울 수 있어요. 처음에는 숫자 놓기와 알 튕기기에 익숙해지는 것부터 하면 돼요.</p></details>
+<details><summary>주판은 어떤 걸 사야 하나요?</summary><p>요즘 학원과 교재는 대부분 <b>윗알 1개, 아래알 4개(1/4)</b> 주판을 써요. 자릿수는 연습용으로 15~23자리가 많이 쓰여요. 아이 손에는 알이 너무 작지 않은 것이 좋고, 알이 부드럽게 움직이는지 확인하세요. 이 사이트의 <a href="/">온라인 주판</a>도 1/4 주판이라 같은 방법으로 연습할 수 있어요.</p></details>
+<details><summary>계산기가 있는데 주산을 배울 필요가 있나요?</summary><p>빠른 계산만 보면 계산기가 편해요. 주산은 계산 결과보다 <b>자릿값을 손으로 익히고, 집중해서 순서대로 계산하는 연습</b>에 의미가 있어요. 주판에 익숙해지면 <a href="/mental-math.html">주판식 암산</a>으로 이어 갈 수도 있어요.</p></details>
+<details><summary>하루에 얼마나 연습하면 되나요?</summary><p>하루 10~20분씩 매일 하는 것을 추천해요. 길게 한 번 하는 것보다 짧게 자주 하는 게 손에 잘 익어요.</p></details>
+<details><summary>보수가 자꾸 헷갈려요.</summary><p>보수는 처음에 누구나 헷갈려요. "+4는 +5 −1"처럼 짝을 소리 내서 외우고, <a href="/complements.html">보수 표</a>의 연습문제를 손이 먼저 움직일 때까지 반복해 보세요.</p></details>
+<details><summary>주산 급수 시험이 있나요?</summary><p>네, 여러 주산·암산 단체에서 급수 시험과 대회를 열고 있어요. 단체마다 급수 이름과 문제 형식이 조금씩 달라서, 다니는 학원이나 응시하려는 단체의 안내를 확인하는 게 정확해요.</p></details>
+<details><summary>이 사이트의 주판은 실제 주판과 똑같이 쓰면 되나요?</summary><p>네. 알을 누르거나 위아래로 밀면 실제 주판처럼 움직여요. 아래알 중 바깥쪽 알을 누르면 그 안쪽 알까지 같이 움직이는 것도 실제와 같아요. 가장 오른쪽 막대가 일의 자리예요. 자세한 사용법은 <a href="/guide.html#site">이 온라인 주판 쓰는 법</a>에 있어요.</p></details>
+<details><summary>휴대폰에서 주판이 너무 작아요.</summary><p>17자리라서 세로 화면에서는 알이 작아 보여요. 휴대폰을 <b>옆으로 눕히면</b> 화면이 가로로 커져서 누르기 편해요.</p></details>
+<details><summary>소리가 안 나요.</summary><p>휴대폰이 무음 모드인지 확인해 주세요. 위쪽 소리 메뉴가 <b>소리 끔</b>으로 되어 있지 않은지도 봐주세요. 그래도 안 나면 <a href="/contact.html">문의하기</a>로 기기와 브라우저 이름을 알려주세요.</p></details>
+<details><summary>연습 기록이 저장되나요?</summary><p>고른 언어, 소리, 연습 단계만 내 브라우저에 저장되고, 점수 기록은 저장되지 않아요. 회원가입 없이 쓰는 사이트라서 개인정보도 받지 않아요.</p></details>
+<p>여기에 없는 질문은 <a href="/contact.html">문의하기</a>로 보내주세요.</p>
+</main>
+<footer>
+  <div class="links"><a href="/">주판 계산기</a><a href="/learn.html">주산 배우기</a><a href="/about.html">사이트 소개</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">문의하기</a></div>
+  <p>© 2026 jupan.co.kr</p>
+</footer>
+</div>
+</body>
+</html>

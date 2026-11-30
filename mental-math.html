@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주판식 암산 원리와 연습 순서 | 머릿속 주판 만들기</title>
+<meta name="description" content="주판식 암산이 되는 원리와 단계별 연습 순서. 손가락 주판에서 머릿속 주판, 플래시 암산까지 이어지는 방법.">
+<link rel="canonical" href="https://jupan.co.kr/mental-math.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="온라인 주판">
+<meta property="og:title" content="주판식 암산 원리와 연습 순서 | 머릿속 주판 만들기">
+<meta property="og:description" content="주판식 암산이 되는 원리와 단계별 연습 순서. 손가락 주판에서 머릿속 주판, 플래시 암산까지 이어지는 방법.">
+<meta property="og:url" content="https://jupan.co.kr/mental-math.html">
+<meta property="og:image" content="https://jupan.co.kr/og-image.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600&family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: single reading column, 주판 bead colour as the only accent, number tables in mono */
+:root{
+  --bg:#f4f3ef; --fg:#1f2220; --muted:#5f655f; --line:#dcdad3; --accent:#c75a1a; --card:#fbfaf7; --code:#ecebe5;
+  --f-display:"Gowun Batang",serif; --f-body:"Gowun Dodum",system-ui,sans-serif; --f-num:"Azeret Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#1a1b1a;--fg:#e8e8e3;--muted:#a1a69f;--line:#333633;--accent:#ee8a4c;--card:#222422;--code:#2a2c2a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:720px;margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px;border-bottom:1px solid var(--line);margin-bottom:28px;gap:12px;flex-wrap:wrap}
+nav a{color:var(--fg);text-decoration:none}
+.home{font-family:var(--f-display);font-size:1.1rem}
+.cta{background:var(--accent);color:#fff!important;padding:8px 16px;border-radius:8px;font-size:.95rem}
+h1{font-family:var(--f-display);font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.3;margin:0 0 12px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 32px}
+h2{font-family:var(--f-display);font-size:1.35rem;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font-size:1.05rem;margin:24px 0 6px}
+p{margin:0 0 14px}
+ul,ol{padding-left:1.3em;margin:0 0 14px}
+li{margin-bottom:4px}
+b{color:var(--accent);font-weight:600}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 20px}
+.toc ol{margin:0}
+.toc a{color:var(--fg)}
+.tbl{overflow-x:auto;margin:10px 0 18px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;white-space:nowrap}
+th{font-size:.85rem;color:var(--muted);font-weight:normal}
+td.n{font-family:var(--f-num);font-weight:600}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0 18px}
+.ex .q{font-family:var(--f-num);font-weight:600;font-size:1.1rem;margin-bottom:6px}
+.ex ol{margin:0}
+.note{font-size:.95rem;color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:8px 0 20px}
+.mail code{font-family:var(--f-num);font-size:1.05rem;user-select:all}
+.mail button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+
+nav .navlinks{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav .navlinks a.learn{color:var(--fg);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:12px 0 24px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}
+.card:hover{border-color:var(--accent)}
+.card strong{display:block;font-size:1.02rem;margin-bottom:4px;color:var(--fg)}
+.card span{font-size:.92rem;color:var(--muted);line-height:1.55;display:block}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.06em;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:1px 8px;margin-bottom:6px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.2em;margin-bottom:10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.15em;width:1.55em;height:1.55em;border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center;font-family:var(--f-num)}
+.mono{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:8px}
+.board{font-family:var(--f-num);background:var(--code);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:pre;line-height:1.5;font-size:.95rem}
+
+[hidden]{display:none!important}
+.card span.tag{display:inline-block}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8453616479908779" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="home" href="/">온라인 주판</a>
+  <div class="navlinks"><a class="learn" href="/learn.html">주산 배우기</a><a class="cta" href="/">주판 계산기 열기</a></div>
+</nav>
+<main>
+<h1>주판식 암산 원리와 연습 순서</h1>
+<p class="lead">주산을 오래 한 사람은 주판 없이도 큰 수를 빠르게 더해요. 비밀은 <b>머릿속에 주판을 그려 놓고 알을 움직이는 것</b>이에요. 어떻게 그렇게 되는지, 어떤 순서로 연습하면 좋은지 정리했어요.</p>
+
+<h2>주판식 암산은 무엇이 다를까</h2>
+<p>보통 암산은 숫자를 소리나 글자로 떠올려서 계산해요. 주판식 암산은 숫자를 <b>주판알 모양(그림)</b>으로 떠올려요.</p>
+<ul>
+  <li>7은 "칠"이 아니라 <b>윗알 하나 + 아래알 둘</b>이라는 모양으로 기억해요.</li>
+  <li>더하기는 머릿속 주판의 알을 움직이는 동작이 돼요. 보수도 손으로 익힌 그대로 따라가요.</li>
+  <li>그래서 손으로 주판을 정확하게 많이 다룬 사람일수록 머릿속 주판도 선명해져요.</li>
+</ul>
+
+<h2>연습 순서</h2>
+<ol class="steps">
+  <li><b>주판으로 정확하게</b>: 먼저 실제 주판(또는 <a href="/">온라인 주판</a>)으로 덧셈·뺄셈을 틀리지 않고 할 수 있어야 해요. 보수는 <a href="/complements.html">보수 표</a>로 손에 익혀요.</li>
+  <li><b>알 모양 보고 숫자 읽기</b>: 주판에 놓인 모양을 한눈에 보고 숫자로 읽는 연습을 해요. 계산기의 연습 모드에서 <b>합계 숨기기</b> 상태로 직접 읽어 보는 것도 좋아요.</li>
+  <li><b>손가락 주판</b>: 주판 없이 책상 위나 허공에서 주판을 다루듯 손가락만 움직여요. 손의 기억을 살리는 단계예요.</li>
+  <li><b>눈 감고 그리기</b>: 손가락을 움직이며 눈을 감고 주판을 떠올려요. 처음엔 한 자리, 익숙해지면 두세 자리로 늘려요.</li>
+  <li><b>플래시 암산</b>: 숫자가 하나씩 빠르게 지나가면 머릿속 주판에 더해서 합을 맞혀요. <a href="/flash.html">플래시 암산 연습</a>에서 속도와 자릿수를 조절하며 할 수 있어요.</li>
+</ol>
+
+<h2>잘 되게 하는 요령</h2>
+<ul>
+  <li><b>짧게 자주</b>: 한 번에 오래 하는 것보다 하루 10분씩 매일 하는 게 좋아요.</li>
+  <li><b>속도보다 정확도</b>: 틀리면서 빨리 하는 것보다, 느려도 맞히는 것을 먼저 익혀요. 정확해지면 속도는 저절로 붙어요.</li>
+  <li><b>한 단계씩</b>: 앞 단계가 편해졌을 때 다음 단계로 넘어가요. 한 자리 암산이 흔들리면 두 자리로 가지 않아요.</li>
+  <li><b>소리 내지 않기</b>: 숫자를 속으로 읽으면 그림이 흐려져요. 모양만 떠올리는 연습을 해요.</li>
+</ul>
+
+<h2>아이와 함께 할 때</h2>
+<p>아이마다 빠르기가 달라요. 비교보다 "어제보다 하나 더 맞혔다"처럼 작은 변화를 칭찬해 주세요. 놀이처럼 시작하면 오래 이어 가기 좋아요. 이 사이트의 알 소리를 <b>뽁뽁</b>으로 바꾸면 아이들이 재미있어해요.</p>
+
+</main>
+<footer>
+  <div class="links"><a href="/">주판 계산기</a><a href="/learn.html">주산 배우기</a><a href="/about.html">사이트 소개</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">문의하기</a></div>
+  <p>© 2026 jupan.co.kr</p>
+</footer>
+</div>
+</body>
+</html>

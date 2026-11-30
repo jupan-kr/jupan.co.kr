@@ -57,6 +57,12 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 .mail code{font-family:var(--f-num);font-size:1.05rem;user-select:all}
 .mail button{font:inherit;font-size:.9rem;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
 .links{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+
+nav .navlinks{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav .navlinks a.learn{color:var(--fg);font-size:.95rem}
+
+[hidden]{display:none!important}
+.card span.tag{display:inline-block}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8453616479908779" crossorigin="anonymous"></script>
 </head>
@@ -64,7 +70,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 <div class="wrap">
 <nav>
   <a class="home" href="/">온라인 주판</a>
-  <a class="cta" href="/">주판 계산기 열기</a>
+  <div class="navlinks"><a class="learn" href="/learn.html">주산 배우기</a><a class="cta" href="/">주판 계산기 열기</a></div>
 </nav>
 <main>
 <h1>문의하기</h1>
@@ -91,7 +97,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
 </script>
 </main>
 <footer>
-  <div class="links"><a href="/">주판 계산기</a><a href="/guide.html">사용법</a><a href="/about.html">사이트 소개</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">문의하기</a></div>
+  <div class="links"><a href="/">주판 계산기</a><a href="/learn.html">주산 배우기</a><a href="/about.html">사이트 소개</a><a href="/privacy.html">개인정보처리방침</a><a href="/contact.html">문의하기</a></div>
   <p>© 2026 jupan.co.kr</p>
 </footer>
 </div>

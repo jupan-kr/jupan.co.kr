@@ -135,6 +135,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;-we
   <div class="stage" id="stage">
     <div class="loading" id="loading" data-i18n="loading">주판 불러오는 중…</div>
     <nav class="sitelinks" aria-label="사이트 정보">
+      <a href="/learn.html" data-i18n="learn">주산 배우기</a>
       <a href="/about.html" data-i18n="about">사이트 소개</a>
       <a href="/privacy.html" data-i18n="privacy">개인정보처리방침</a>
       <a href="/contact.html" data-i18n="contact">문의하기</a>
@@ -154,25 +155,25 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;-we
 (()=>{
 /* ================= 글자(언어별) ================= */
 const STR={
- ko:{about:'사이트 소개',privacy:'개인정보처리방침',contact:'문의하기',h1:'온라인 주판 계산기',modeAria:'모드',calc:'계산기',practice:'연습',sum:'합계',soundAria:'알 소리',langAria:'언어',clear:'알 털기',guide:'사용법',
+ ko:{learn:'주산 배우기',about:'사이트 소개',privacy:'개인정보처리방침',contact:'문의하기',h1:'온라인 주판 계산기',modeAria:'모드',calc:'계산기',practice:'연습',sum:'합계',soundAria:'알 소리',langAria:'언어',clear:'알 털기',guide:'사용법',
    levelAria:'난이도',peek:'합계 보기',peekHide:'합계 숨기기',reveal:'정답 보기',next:'다음 문제',check:'채점',loading:'주판 불러오는 중…',
    canvasAria:'17자리 주판. 알을 눌러 숫자를 놓습니다.',
    snd:{wood:'나무',plastic:'플라스틱',bigwood:'옛날 주판',glass:'유리구슬',metal:'금속',cute:'뽁뽁',off:'소리 끔'},
    levels:['1단계 · 한 자리 덧셈','2단계 · 한 자리 덧셈·뺄셈','3단계 · 두 자리 덧셈','4단계 · 두 자리 세 수','5단계 · 세 자리 세 수','6단계 · 곱셈 (두 자리 × 한 자리)'],
    hidden:'주판에 답을 놓아 보세요',ok:'정답이에요!',bad:'아직 아니에요. 다시 해보세요',answerIs:'정답은 {n}',score:'맞힘 {c} / {t}'},
- en:{about:'About',privacy:'Privacy',contact:'Contact',h1:'Online Abacus Calculator',modeAria:'Mode',calc:'Calculator',practice:'Practice',sum:'TOTAL',soundAria:'Bead sound',langAria:'Language',clear:'Clear',guide:'Guide',
+ en:{learn:'Learn',about:'About',privacy:'Privacy',contact:'Contact',h1:'Online Abacus Calculator',modeAria:'Mode',calc:'Calculator',practice:'Practice',sum:'TOTAL',soundAria:'Bead sound',langAria:'Language',clear:'Clear',guide:'Guide',
    levelAria:'Level',peek:'Show total',peekHide:'Hide total',reveal:'Show answer',next:'Next',check:'Check',loading:'Loading abacus…',
    canvasAria:'17-rod abacus. Tap beads to set numbers.',
    snd:{wood:'Wood',plastic:'Plastic',bigwood:'Antique',glass:'Glass',metal:'Metal',cute:'Pop',off:'Sound off'},
    levels:['Level 1 · 1-digit addition','Level 2 · 1-digit add & subtract','Level 3 · 2-digit addition','Level 4 · 2-digit, three numbers','Level 5 · 3-digit, three numbers','Level 6 · Multiplication (2-digit × 1-digit)'],
    hidden:'Set your answer on the abacus',ok:'Correct!',bad:'Not yet. Try again',answerIs:'The answer is {n}',score:'{c} / {t} correct'},
- ja:{about:'サイト紹介',privacy:'プライバシー',contact:'お問い合わせ',h1:'オンラインそろばん電卓',modeAria:'モード',calc:'計算',practice:'練習',sum:'合計',soundAria:'珠の音',langAria:'言語',clear:'ご破算',guide:'使い方',
+ ja:{learn:'そろばん学習',about:'サイト紹介',privacy:'プライバシー',contact:'お問い合わせ',h1:'オンラインそろばん電卓',modeAria:'モード',calc:'計算',practice:'練習',sum:'合計',soundAria:'珠の音',langAria:'言語',clear:'ご破算',guide:'使い方',
    levelAria:'レベル',peek:'合計を表示',peekHide:'合計を隠す',reveal:'答えを見る',next:'次の問題',check:'答え合わせ',loading:'そろばんを読み込み中…',
    canvasAria:'17桁のそろばん。珠をタップして数を置きます。',
    snd:{wood:'木',plastic:'プラスチック',bigwood:'昔のそろばん',glass:'ガラス玉',metal:'金属',cute:'ポン',off:'音なし'},
    levels:['1級 · 1桁のたし算','2級 · 1桁のたし算・ひき算','3級 · 2桁のたし算','4級 · 2桁の3口','5級 · 3桁の3口','6級 · かけ算 (2桁×1桁)'],
    hidden:'そろばんに答えを置いてください',ok:'正解です！',bad:'ちがいます。もう一度',answerIs:'答えは {n}',score:'正解 {c} / {t}'},
- zh:{about:'关于本站',privacy:'隐私政策',contact:'联系我们',h1:'在线算盘计算器',modeAria:'模式',calc:'计算器',practice:'练习',sum:'合计',soundAria:'珠子声音',langAria:'语言',clear:'清盘',guide:'使用方法',
+ zh:{learn:'学珠算',about:'关于本站',privacy:'隐私政策',contact:'联系我们',h1:'在线算盘计算器',modeAria:'模式',calc:'计算器',practice:'练习',sum:'合计',soundAria:'珠子声音',langAria:'语言',clear:'清盘',guide:'使用方法',
    levelAria:'难度',peek:'显示合计',peekHide:'隐藏合计',reveal:'查看答案',next:'下一题',check:'判断对错',loading:'正在加载算盘…',
    canvasAria:'17档算盘。点击珠子来拨数。',
    snd:{wood:'木头',plastic:'塑料',bigwood:'老式算盘',glass:'玻璃珠',metal:'金属',cute:'啵啵',off:'静音'},
