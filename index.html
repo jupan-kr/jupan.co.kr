@@ -115,6 +115,18 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;-we
 .bests .lv{color:var(--bar-dim)}
 .panel .actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
 .panel .note{font-size:.78rem;color:var(--bar-dim)}
+.install{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));margin-inline:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:10px;background:#202224;color:var(--bar-ink);border:1px solid #3a3d41;border-radius:12px;padding:10px 12px;max-width:430px;box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:.88rem}
+.install img{width:36px;height:36px;border-radius:8px;flex-shrink:0}
+.install .txt{flex:1;min-width:0;line-height:1.4}
+.install .txt b{display:block;font-size:.92rem}
+.install .btns{display:flex;gap:6px;flex-shrink:0}
+.menu-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.panel.wide{width:min(620px,100%)}
+.menu-list a,.menu-list button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;height:100%;box-sizing:border-box;text-align:left;background:#2a2c2f;border:1px solid transparent;border-radius:10px;padding:10px 14px;color:var(--bar-ink);text-decoration:none;font:inherit;cursor:pointer}
+.menu-list a:hover,.menu-list button:hover{border-color:var(--chip-on)}
+.menu-list b{font-size:1rem;font-weight:600}
+.menu-list span{font-size:.8rem;color:var(--bar-dim)}
+.menu-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .big-result{font-family:var(--f-num);font-size:2.6rem;font-weight:600;text-align:center;color:var(--chip-on)}
 .center{text-align:center}
 @media (max-width:880px){ .label{display:none} .topbar,.practicebar{gap:7px} select{max-width:7.5em;font-size:.8rem;padding:5px 6px}
@@ -148,6 +160,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;-we
       </select>
       <button class="btn ghost icon" id="undo" data-i18n-aria="undoAria" data-i18n-title="undoAria" aria-label="되돌리기 (Ctrl+Z)" title="되돌리기 (Ctrl+Z)" disabled>↶</button>
       <button class="btn" id="clear" data-i18n="clear">알 털기</button>
+      <button class="btn ghost icon" id="menuBtn" data-i18n-aria="menu" data-i18n-title="menu" aria-label="메뉴" title="메뉴" aria-haspopup="dialog" aria-controls="menu">☰</button>
     </div>
   </div>
 
@@ -166,6 +179,20 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;-we
     <button class="btn go" id="check" data-i18n="check">채점</button>
   </div>
 
+  <div class="overlay" id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <div class="panel wide">
+      <div class="menu-head"><h2 id="menu-title" data-i18n="menu">메뉴</h2><button class="btn ghost" id="menu-close" data-i18n="close">닫기</button></div>
+      <ul class="menu-list">
+        <li><a href="/worksheet.html"><b data-i18n="mWs">연습문제지 만들기</b><span data-i18n="mWsD">가감산·곱셈·나눗셈 문제지를 만들어 인쇄해요</span></a></li>
+        <li><a href="/flash.html"><b data-i18n="mFl">플래시 암산 연습</b><span data-i18n="mFlD">지나가는 숫자의 합을 맞혀요</span></a></li>
+        <li><button type="button" id="m-practice"><b data-i18n="mPr">주판으로 문제 풀기</b><span data-i18n="mPrD">연습 모드 · 1분 도전</span></button></li>
+        <li><button type="button" id="m-records"><b data-i18n="recTitle">연습 기록</b><span data-i18n="mRecD">출석 도장과 최고 기록</span></button></li>
+        <li><a href="/learn.html"><b data-i18n="learn">주산 배우기</b><span data-i18n="mLearnD">보수 표, 곱셈·나눗셈, 암산 원리</span></a></li>
+        <li><a href="/guide.html"><b data-i18n="guide">사용법</b><span data-i18n="mGuideD">주판 사용법과 이 사이트 쓰는 법</span></a></li>
+        <li id="m-install-li"><a href="/guide.html#install"><b data-i18n="mInst">홈 화면에 추가하는 법</b><span data-i18n="mInstD">앱처럼 쓰고 인터넷 없이도 열어요</span></a></li>
+      </ul>
+    </div>
+  </div>
   <div class="overlay" id="records" hidden role="dialog" aria-modal="true" aria-labelledby="rec-title">
     <div class="panel">
       <h2 id="rec-title" data-i18n="recTitle">연습 기록</h2>
@@ -212,6 +239,15 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;-we
   </div>
 </div>
 
+  <div class="install" id="install" hidden role="dialog" aria-labelledby="inst-title">
+      <img src="/icon-192.png" alt="">
+      <div class="txt"><b id="inst-title" data-i18n="instTitle">홈 화면에 주판 추가하기</b><span id="inst-desc"></span></div>
+      <div class="btns">
+        <button class="btn ghost" id="inst-later" data-i18n="instLater">다음에</button>
+        <button class="btn go" id="inst-go" data-i18n="instGo">설치</button>
+      </div>
+    </div>
+
 <div class="adbar" id="adbar" hidden>
   <div class="adslot" id="adslot">
     <!-- 광고 코드 자리: 카카오 애드핏 또는 구글 애드센스 승인 후 받은 코드를 여기에 넣고, 위 adbar의 hidden을 지우면 광고가 보여요 -->
@@ -223,25 +259,25 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer;-we
 (()=>{
 /* ================= 글자(언어별) ================= */
 const STR={
- ko:{undoAria:'되돌리기 (Ctrl+Z)',records:'연습 기록 보기',recTitle:'연습 기록',today:'오늘 맞힘 / 푼 문제',streakK:'연속 연습',streak:'{n}일',last14:'최근 14일 출석 도장',bestK:'1분 도전 최고 기록',reset:'기록 지우기',resetConfirm:'기록을 모두 지울까요?',resetYes:'지우기',cancel:'취소',close:'닫기',recNote:'기록은 이 브라우저에만 저장돼요.',challenge:'1분 도전',challengeStop:'그만하기',chDone:'1분 도전 끝!',chUnit:'{n}문제',chBest:'최고 기록 {n}문제',chNew:'새 최고 기록이에요!',chAgain:'다시 도전',todayVal:'{c}',learn:'주산 배우기',about:'사이트 소개',privacy:'개인정보처리방침',contact:'문의하기',h1:'온라인 주판 계산기',modeAria:'모드',calc:'계산기',practice:'연습',sum:'합계',soundAria:'알 소리',langAria:'언어',clear:'알 털기',guide:'사용법',
+ ko:{menu:'메뉴',mWs:'연습문제지 만들기',mWsD:'가감산·곱셈·나눗셈 문제지를 만들어 인쇄해요',mFl:'플래시 암산 연습',mFlD:'지나가는 숫자의 합을 맞혀요',mPr:'주판으로 문제 풀기',mPrD:'연습 모드 · 1분 도전',mRecD:'출석 도장과 최고 기록',mLearnD:'보수 표, 곱셈·나눗셈, 암산 원리',mGuideD:'주판 사용법과 이 사이트 쓰는 법',mInst:'홈 화면에 추가하는 법',mInstD:'앱처럼 쓰고 인터넷 없이도 열어요',instTitle:'홈 화면에 주판 추가하기',instDesc:'앱처럼 바로 열고, 인터넷이 없어도 쓸 수 있어요.',instIos:'사파리의 공유 버튼(□↑) → 홈 화면에 추가를 눌러주세요.',instLater:'다음에',instGo:'설치',instOk:'알겠어요',undoAria:'되돌리기 (Ctrl+Z)',records:'연습 기록 보기',recTitle:'연습 기록',today:'오늘 맞힘 / 푼 문제',streakK:'연속 연습',streak:'{n}일',last14:'최근 14일 출석 도장',bestK:'1분 도전 최고 기록',reset:'기록 지우기',resetConfirm:'기록을 모두 지울까요?',resetYes:'지우기',cancel:'취소',close:'닫기',recNote:'기록은 이 브라우저에만 저장돼요.',challenge:'1분 도전',challengeStop:'그만하기',chDone:'1분 도전 끝!',chUnit:'{n}문제',chBest:'최고 기록 {n}문제',chNew:'새 최고 기록이에요!',chAgain:'다시 도전',todayVal:'{c}',learn:'주산 배우기',about:'사이트 소개',privacy:'개인정보처리방침',contact:'문의하기',h1:'온라인 주판 계산기',modeAria:'모드',calc:'계산기',practice:'연습',sum:'합계',soundAria:'알 소리',langAria:'언어',clear:'알 털기',guide:'사용법',
    levelAria:'난이도',peek:'합계 보기',peekHide:'합계 숨기기',reveal:'정답 보기',next:'다음 문제',check:'채점',loading:'주판 불러오는 중…',
    canvasAria:'17자리 주판. 알을 눌러 숫자를 놓습니다.',
    snd:{wood:'나무',plastic:'플라스틱',bigwood:'옛날 주판',glass:'유리구슬',metal:'금속',cute:'뽁뽁',off:'소리 끔'},
    levels:['1단계 · 한 자리 덧셈','2단계 · 한 자리 덧셈·뺄셈','3단계 · 두 자리 덧셈','4단계 · 두 자리 세 수','5단계 · 세 자리 세 수','6단계 · 곱셈 (두 자리 × 한 자리)'],
    hidden:'주판에 답을 놓아 보세요',ok:'정답이에요!',bad:'아직 아니에요. 다시 해보세요',answerIs:'정답은 {n}',score:'맞힘 {c} / {t}'},
- en:{undoAria:'Undo (Ctrl+Z)',records:'View practice record',recTitle:'Practice record',today:'Today: correct / tried',streakK:'Streak',streak:'{n} days',last14:'Last 14 days',bestK:'1-minute challenge best',reset:'Clear record',resetConfirm:'Clear all records?',resetYes:'Clear',cancel:'Cancel',close:'Close',recNote:'Records are saved only in this browser.',challenge:'1-min challenge',challengeStop:'Stop',chDone:'Time is up!',chUnit:'{n} solved',chBest:'Best: {n}',chNew:'New best!',chAgain:'Try again',todayVal:'{c}',learn:'Learn',about:'About',privacy:'Privacy',contact:'Contact',h1:'Online Abacus Calculator',modeAria:'Mode',calc:'Calculator',practice:'Practice',sum:'TOTAL',soundAria:'Bead sound',langAria:'Language',clear:'Clear',guide:'Guide',
+ en:{menu:'Menu',mWs:'Worksheet maker',mWsD:'Print add/subtract, multiply, divide sheets (Korean page)',mFl:'Flash mental math',mFlD:'Add the numbers as they flash by (Korean page)',mPr:'Solve on the abacus',mPrD:'Practice mode · 1-minute challenge',mRecD:'Attendance stamps and best scores',mLearnD:'Lessons in Korean',mGuideD:'How to use the abacus (Korean page)',mInst:'Add to home screen',mInstD:'Use it like an app, even offline',instTitle:'Add abacus to home screen',instDesc:'Open it like an app, even offline.',instIos:'Tap Safari\'s Share button (□↑), then Add to Home Screen.',instLater:'Later',instGo:'Install',instOk:'Got it',undoAria:'Undo (Ctrl+Z)',records:'View practice record',recTitle:'Practice record',today:'Today: correct / tried',streakK:'Streak',streak:'{n} days',last14:'Last 14 days',bestK:'1-minute challenge best',reset:'Clear record',resetConfirm:'Clear all records?',resetYes:'Clear',cancel:'Cancel',close:'Close',recNote:'Records are saved only in this browser.',challenge:'1-min challenge',challengeStop:'Stop',chDone:'Time is up!',chUnit:'{n} solved',chBest:'Best: {n}',chNew:'New best!',chAgain:'Try again',todayVal:'{c}',learn:'Learn',about:'About',privacy:'Privacy',contact:'Contact',h1:'Online Abacus Calculator',modeAria:'Mode',calc:'Calculator',practice:'Practice',sum:'TOTAL',soundAria:'Bead sound',langAria:'Language',clear:'Clear',guide:'Guide',
    levelAria:'Level',peek:'Show total',peekHide:'Hide total',reveal:'Show answer',next:'Next',check:'Check',loading:'Loading abacus…',
    canvasAria:'17-rod abacus. Tap beads to set numbers.',
    snd:{wood:'Wood',plastic:'Plastic',bigwood:'Antique',glass:'Glass',metal:'Metal',cute:'Pop',off:'Sound off'},
    levels:['Level 1 · 1-digit addition','Level 2 · 1-digit add & subtract','Level 3 · 2-digit addition','Level 4 · 2-digit, three numbers','Level 5 · 3-digit, three numbers','Level 6 · Multiplication (2-digit × 1-digit)'],
    hidden:'Set your answer on the abacus',ok:'Correct!',bad:'Not yet. Try again',answerIs:'The answer is {n}',score:'{c} / {t} correct'},
- ja:{undoAria:'元に戻す (Ctrl+Z)',records:'練習記録を見る',recTitle:'練習記録',today:'今日の正解 / 解いた数',streakK:'連続練習',streak:'{n}日',last14:'最近14日の出席',bestK:'1分チャレンジ最高記録',reset:'記録を消す',resetConfirm:'記録をすべて消しますか？',resetYes:'消す',cancel:'キャンセル',close:'閉じる',recNote:'記録はこのブラウザにだけ保存されます。',challenge:'1分チャレンジ',challengeStop:'やめる',chDone:'1分チャレンジ終了！',chUnit:'{n}問',chBest:'最高記録 {n}問',chNew:'最高記録更新！',chAgain:'もう一度',todayVal:'{c}',learn:'そろばん学習',about:'サイト紹介',privacy:'プライバシー',contact:'お問い合わせ',h1:'オンラインそろばん電卓',modeAria:'モード',calc:'計算',practice:'練習',sum:'合計',soundAria:'珠の音',langAria:'言語',clear:'ご破算',guide:'使い方',
+ ja:{menu:'メニュー',mWs:'練習プリント作成',mWsD:'見取り算・かけ算・わり算を印刷（韓国語）',mFl:'フラッシュ暗算',mFlD:'流れる数の合計を当てる（韓国語）',mPr:'そろばんで問題を解く',mPrD:'練習モード · 1分チャレンジ',mRecD:'出席スタンプと最高記録',mLearnD:'学習ページ（韓国語）',mGuideD:'使い方（韓国語）',mInst:'ホーム画面に追加する方法',mInstD:'アプリのように、オフラインでも使えます',instTitle:'ホーム画面にそろばんを追加',instDesc:'アプリのようにすぐ開け、オフラインでも使えます。',instIos:'Safariの共有ボタン(□↑) → ホーム画面に追加 をタップしてください。',instLater:'あとで',instGo:'追加',instOk:'わかった',undoAria:'元に戻す (Ctrl+Z)',records:'練習記録を見る',recTitle:'練習記録',today:'今日の正解 / 解いた数',streakK:'連続練習',streak:'{n}日',last14:'最近14日の出席',bestK:'1分チャレンジ最高記録',reset:'記録を消す',resetConfirm:'記録をすべて消しますか？',resetYes:'消す',cancel:'キャンセル',close:'閉じる',recNote:'記録はこのブラウザにだけ保存されます。',challenge:'1分チャレンジ',challengeStop:'やめる',chDone:'1分チャレンジ終了！',chUnit:'{n}問',chBest:'最高記録 {n}問',chNew:'最高記録更新！',chAgain:'もう一度',todayVal:'{c}',learn:'そろばん学習',about:'サイト紹介',privacy:'プライバシー',contact:'お問い合わせ',h1:'オンラインそろばん電卓',modeAria:'モード',calc:'計算',practice:'練習',sum:'合計',soundAria:'珠の音',langAria:'言語',clear:'ご破算',guide:'使い方',
    levelAria:'レベル',peek:'合計を表示',peekHide:'合計を隠す',reveal:'答えを見る',next:'次の問題',check:'答え合わせ',loading:'そろばんを読み込み中…',
    canvasAria:'17桁のそろばん。珠をタップして数を置きます。',
    snd:{wood:'木',plastic:'プラスチック',bigwood:'昔のそろばん',glass:'ガラス玉',metal:'金属',cute:'ポン',off:'音なし'},
    levels:['1級 · 1桁のたし算','2級 · 1桁のたし算・ひき算','3級 · 2桁のたし算','4級 · 2桁の3口','5級 · 3桁の3口','6級 · かけ算 (2桁×1桁)'],
    hidden:'そろばんに答えを置いてください',ok:'正解です！',bad:'ちがいます。もう一度',answerIs:'答えは {n}',score:'正解 {c} / {t}'},
- zh:{undoAria:'撤销 (Ctrl+Z)',records:'查看练习记录',recTitle:'练习记录',today:'今天答对 / 做题',streakK:'连续练习',streak:'{n}天',last14:'最近14天打卡',bestK:'1分钟挑战最佳',reset:'清除记录',resetConfirm:'要清除所有记录吗？',resetYes:'清除',cancel:'取消',close:'关闭',recNote:'记录只保存在这个浏览器里。',challenge:'1分钟挑战',challengeStop:'停止',chDone:'1分钟挑战结束！',chUnit:'{n}题',chBest:'最佳 {n}题',chNew:'新纪录！',chAgain:'再来一次',todayVal:'{c}',learn:'学珠算',about:'关于本站',privacy:'隐私政策',contact:'联系我们',h1:'在线算盘计算器',modeAria:'模式',calc:'计算器',practice:'练习',sum:'合计',soundAria:'珠子声音',langAria:'语言',clear:'清盘',guide:'使用方法',
+ zh:{menu:'菜单',mWs:'练习题生成',mWsD:'打印加减、乘法、除法练习题（韩语页面）',mFl:'闪电心算',mFlD:'算出闪过数字的总和（韩语页面）',mPr:'用算盘做题',mPrD:'练习模式 · 1分钟挑战',mRecD:'打卡记录和最佳成绩',mLearnD:'学习资料（韩语）',mGuideD:'使用方法（韩语）',mInst:'添加到主屏幕的方法',mInstD:'像应用一样使用，没网也能打开',instTitle:'把算盘添加到主屏幕',instDesc:'像应用一样直接打开，没网也能用。',instIos:'点Safari的分享按钮(□↑) → 添加到主屏幕。',instLater:'以后',instGo:'安装',instOk:'知道了',undoAria:'撤销 (Ctrl+Z)',records:'查看练习记录',recTitle:'练习记录',today:'今天答对 / 做题',streakK:'连续练习',streak:'{n}天',last14:'最近14天打卡',bestK:'1分钟挑战最佳',reset:'清除记录',resetConfirm:'要清除所有记录吗？',resetYes:'清除',cancel:'取消',close:'关闭',recNote:'记录只保存在这个浏览器里。',challenge:'1分钟挑战',challengeStop:'停止',chDone:'1分钟挑战结束！',chUnit:'{n}题',chBest:'最佳 {n}题',chNew:'新纪录！',chAgain:'再来一次',todayVal:'{c}',learn:'学珠算',about:'关于本站',privacy:'隐私政策',contact:'联系我们',h1:'在线算盘计算器',modeAria:'模式',calc:'计算器',practice:'练习',sum:'合计',soundAria:'珠子声音',langAria:'语言',clear:'清盘',guide:'使用方法',
    levelAria:'难度',peek:'显示合计',peekHide:'隐藏合计',reveal:'查看答案',next:'下一题',check:'判断对错',loading:'正在加载算盘…',
    canvasAria:'17档算盘。点击珠子来拨数。',
    snd:{wood:'木头',plastic:'塑料',bigwood:'老式算盘',glass:'玻璃珠',metal:'金属',cute:'啵啵',off:'静音'},
@@ -746,11 +782,20 @@ chBtn.addEventListener('click',()=>{ ch.active?stopChallenge(false):startChallen
 $('ch-close').addEventListener('click',()=>{ $('chres').hidden=true; });
 $('ch-again').addEventListener('click',()=>{ $('chres').hidden=true; startChallenge(); });
 
+/* ================= 메뉴 ================= */
+function openMenu(){ $('menu').hidden=false; $('menu-close').focus(); }
+function closeMenu(){ $('menu').hidden=true; }
+$('menuBtn').addEventListener('click',openMenu);
+$('menu-close').addEventListener('click',closeMenu);
+$('menu').addEventListener('click',e=>{ if(e.target.id==='menu') closeMenu(); });
+$('m-practice').addEventListener('click',()=>{ closeMenu(); audio(); setMode('practice'); });
+$('m-records').addEventListener('click',()=>{ closeMenu(); openRecords(); });
+
 /* ================= 키보드 ================= */
 addEventListener('keydown',e=>{
   const tag=(e.target.tagName||'').toLowerCase();
   if(tag==='input'||tag==='select'||tag==='textarea') return;
-  if(!$('records').hidden||!$('chres').hidden){ if(e.key==='Escape'){ closeRecords(); $('chres').hidden=true; } return; }
+  if(!$('records').hidden||!$('chres').hidden||!$('menu').hidden){ if(e.key==='Escape'){ closeRecords(); closeMenu(); $('chres').hidden=true; } return; }
   if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==='z'||e.key==='Z')){ e.preventDefault(); undo(); return; }
   if(e.key==='Escape'){ e.preventDefault(); $('clear').click(); return; }
   if(e.key==='Enter'&&mode==='practice'&&tag!=='a'){ e.preventDefault(); $('check').click(); return; }
@@ -783,6 +828,7 @@ function setLang(l){
   $('guide').hidden=l!=='ko';
   chBtn.textContent=T(ch.active?'challengeStop':'challenge');
   if(!$('records').hidden) drawRecords();
+  if(typeof drawInstall==='function') drawInstall();
   $('peek').textContent=T(peek?'peekHide':'peek');
   drawProblem(); drawScore(); update();
   if(fbEl.dataset.state==='ok') fbEl.textContent=T('ok');
@@ -790,6 +836,34 @@ function setLang(l){
   else if(fbEl.dataset.state==='reveal'&&prob) fbEl.textContent=fmt(T('answerIs'),{n:prob.ans.toLocaleString(LOCALE[lang])});
   requestAnimationFrame(resize);
 }
+
+/* ================= 홈 화면 추가 안내 (휴대폰만) ================= */
+const inst=$('install');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferredPrompt=null, instShown=false, uses=0;
+addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredPrompt=e; });
+function instSnoozed(){ const t=+(store.get('jupan.instLater')||0); return Date.now()-t<14*864e5; }
+function canOfferInstall(){ return coarse&&!standalone&&!instSnoozed()&&(deferredPrompt||isIOS); }
+function drawInstall(){
+  $('inst-desc').textContent=T(isIOS&&!deferredPrompt?'instIos':'instDesc');
+  $('inst-go').textContent=T(isIOS&&!deferredPrompt?'instOk':'instGo');
+}
+function placeInstall(){ const ad=$('adbar'); inst.style.bottom=ad.hidden?'':`calc(${ad.offsetHeight+10}px + env(safe-area-inset-bottom,0px))`; }
+function maybeOfferInstall(){
+  if(instShown||!canOfferInstall()) return;
+  if(!$('records').hidden||!$('chres').hidden||!$('menu').hidden) return;
+  instShown=true; drawInstall(); placeInstall(); inst.hidden=false;
+}
+$('inst-later').addEventListener('click',()=>{ inst.hidden=true; store.set('jupan.instLater',String(Date.now())); });
+$('inst-go').addEventListener('click',async()=>{
+  if(deferredPrompt){ inst.hidden=true; try{ deferredPrompt.prompt(); const r=await deferredPrompt.userChoice; if(r&&r.outcome!=='accepted') store.set('jupan.instLater',String(Date.now())); }catch(_){} deferredPrompt=null; }
+  else { inst.hidden=true; store.set('jupan.instLater',String(Date.now())); }
+});
+addEventListener('appinstalled',()=>{ inst.hidden=true; });
+if(standalone) $('m-install-li').hidden=true;
+cv.addEventListener('pointerup',()=>{ if(++uses===4) setTimeout(maybeOfferInstall,1200); });
+setTimeout(maybeOfferInstall,30000);
 
 // 예시: 첫 화면에 1,234,567을 놓아 둠
 [1,2,3,4,5,6,7].forEach((d,i)=>{const r=RODS-7+i; heaven[r]=d>=5; earth[r]=d%5; hPos[r]=heaven[r]?1:0; for(let k=0;k<4;k++)ePos[r][k]=k<earth[r]?1:0;});
