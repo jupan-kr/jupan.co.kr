@@ -15,6 +15,14 @@
 <meta property="og:image" content="https://jupan.co.kr/og-image.png">
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="주판">
+<script>if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}</script>
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600&family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap">
 <style>
 /* Layout: single reading column, 주판 bead colour as the only accent, number tables in mono */
@@ -171,7 +179,24 @@ nav .navlinks a.learn{color:var(--fg);font-size:.95rem}
   <li><b>언어</b>: 한국어, 영어, 일본어, 중국어로 바꿀 수 있어요.</li>
   <li><b>휴대폰</b>: 세로로 들어도 화면이 가로로 돌아가요. 폰을 옆으로 눕혀서 쓰면 알이 커져서 누르기 편해요.</li>
   <li><b>일의 자리</b>: 이 주판에서는 가장 오른쪽 막대가 일의 자리예요.</li>
+  <li><b>되돌리기</b>: 알 털기 옆 <b>↶</b> 버튼을 누르면 방금 움직인 알이 원래대로 돌아가요. 여러 번 누르면 계속 뒤로 가요.</li>
+  <li><b>1분 도전</b>: 연습 모드에서 <b>1분 도전</b>을 누르면 1분 동안 몇 문제를 맞히는지 겨뤄요. 단계마다 최고 기록이 남아요.</li>
+  <li><b>연습 기록</b>: 연습 모드의 <b>맞힘 0 / 0</b> 부분을 누르면 오늘 푼 문제, 연속 연습한 날짜, 최근 14일 출석 도장, 1분 도전 최고 기록을 볼 수 있어요. 기록은 쓰고 있는 브라우저에만 저장돼요.</li>
 </ul>
+<h3>키보드 단축키 (컴퓨터)</h3>
+<ul>
+  <li><b>Enter</b>: 연습 모드에서 채점</li>
+  <li><b>Esc</b>: 알 털기</li>
+  <li><b>Ctrl + Z</b> (맥은 Cmd + Z): 되돌리기</li>
+</ul>
+<h3 id="install">휴대폰 홈 화면에 추가하기</h3>
+<p>홈 화면에 추가하면 앱처럼 아이콘을 눌러 바로 열 수 있고, 한 번 열어 본 뒤에는 인터넷이 끊겨도 쓸 수 있어요.</p>
+<ul>
+  <li><b>갤럭시 등 안드로이드 (크롬)</b>: jupan.co.kr을 열고 오른쪽 위 <b>⋮</b> 메뉴 → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 눌러요.</li>
+  <li><b>삼성 인터넷</b>: 아래쪽 <b>≡</b> 메뉴 → <b>현재 페이지 추가</b> → <b>홈 화면</b>을 눌러요.</li>
+  <li><b>아이폰 (사파리)</b>: 아래쪽 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 눌러요.</li>
+</ul>
+<p class="note">브라우저 버전에 따라 메뉴 이름이 조금 다를 수 있어요.</p>
 <h2 id="more">다음에 배울 것</h2>
 <ul>
   <li><a href="/complements.html">5의 보수·10의 보수 표</a>: 보수 공식을 한 장에 정리하고 연습문제로 익혀요.</li>
